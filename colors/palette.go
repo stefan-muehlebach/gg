@@ -244,12 +244,17 @@ func NewPaletteByStops(name string, stops ...ColorStop) *ColorStopsPalette {
 	}
 	p := NewColorStopsPalette(name)
 	for _, stop := range stops {
-		p.SetColorStop(stop)
+		p.setColorStop(stop)
 	}
 	return p
 }
 
-func (p *ColorStopsPalette) SetColorStop(colStop ColorStop) {
+func (p *ColorStopsPalette) SetColorStop(pos float64, col RGBA) {
+    colStop := ColorStop{Pos: pos, Color: col}
+    p.setColorStop(colStop)
+}
+
+func (p *ColorStopsPalette) setColorStop(colStop ColorStop) {
 	if colStop.Pos < 0.0 || colStop.Pos > 1.0 {
 		log.Fatalf("Position must be in [0,1]; is: %f", colStop.Pos)
 	}

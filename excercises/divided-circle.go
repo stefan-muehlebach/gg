@@ -16,7 +16,7 @@ const (
 	MarginSize = 20.0
 	// Anzahl Punkte auf dem Kreisrand. Von dieser Zahl hängt das Muster
 	// massgeblich ab. Primzahlen versprechen meist gute Muster.
-	NumDivisions = 101
+	NumDivisions = 100
 	// Grösse der Punkte.
 	PointSize = 2.0
 	// Grösse der Beschriftungen. Hier muss man etwas experimentieren, bis
@@ -37,11 +37,11 @@ var (
 	LineColor = colors.RGBA{39, 39, 34, 255}
 
 	GraphList = []GraphData{
-		// {44, 1.0, colors.DarkViolet.Bright(0.2)},
+		{20, 1.0, colors.DarkViolet.Bright(0.2)},
+		{35, 1.0, colors.DarkGreen},
+		{45, 1.0, colors.DarkOrange.Dark(0.2)},
 		// {36, 1.0, colors.DarkBlue.Bright(0.1)},
-		{45, 1.0, colors.DarkGreen},
 		// {24, 1.0, colors.DarkOliveGreen.Dark(0.1)},
-		// {20, 1.0, colors.DarkOrange.Dark(0.2)},
 	}
 )
 
@@ -49,8 +49,8 @@ func DrawLines(gc *gg.Context, pl []geom.Point, data GraphData) {
 	var idx0, idx1 int
 
 	idx0 = 0
-	gc.SetStrokeWidth(data.lineWidth)
-	gc.SetStrokeColor(data.color)
+	gc.SetLineWidth(data.lineWidth)
+	gc.SetLineColor(data.color)
 	for {
 		idx1 = (idx0 + data.stepSize) % len(pl)
 		p0 := pl[idx0]
@@ -96,14 +96,14 @@ func main() {
 	str := fmt.Sprintf("n = %d", NumDivisions)
 	textPos := geom.Point{MarginSize, MarginSize}
 	gc.SetFontFace(face)
-	gc.SetStrokeColor(LineColor)
+	gc.SetLineColor(LineColor)
 	gc.DrawStringAnchored(str, textPos.X, textPos.Y, 0.0, 1.0)
 
 	for _, data := range GraphList {
 		DrawLines(gc, pointList, data)
 		str = fmt.Sprintf("s = %d", data.stepSize)
 		textPos = textPos.AddXY(0.0, 1.5*FontSize)
-		gc.SetStrokeColor(data.color)
+		gc.SetTextColor(data.color)
 		gc.DrawStringAnchored(str, textPos.X, textPos.Y, 0.0, 1.0)
 	}
 

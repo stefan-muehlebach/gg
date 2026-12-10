@@ -25,7 +25,7 @@ const (
 	// die ideale Einstellung gefunden ist.
 	FontSize = 24.0
 
-	OutFileName = "kardioide.png"
+	OutFileName = "fadengraphik.png"
 )
 
 type ThreadData struct {
@@ -57,8 +57,8 @@ var (
 // 	var idx0, idx1 int
 
 // 	idx0 = 0
-// 	gc.SetStrokeWidth(data.lineWidth)
-// 	gc.SetStrokeColor(data.color)
+// 	gc.SetLineWidth(data.lineWidth)
+// 	gc.SetLineColor(data.color)
 // 	for {
 // 		idx1 = (idx0 + data.stepSize) % len(pl)
 // 		p0 := pl[idx0]
@@ -118,8 +118,8 @@ func DrawPointList(gc *gg.Context, pl []geom.Point) {
 }
 
 func Weave(gc *gg.Context, pl1, pl2 []geom.Point, thread ThreadData, cont bool, reversed bool) {
-	gc.SetStrokeWidth(thread.width)
-	gc.SetStrokeColor(thread.color)
+	gc.SetLineWidth(thread.width)
+	gc.SetLineColor(thread.color)
 	for i, p1 := range pl1 {
 		j := i
 		if reversed {
@@ -136,8 +136,8 @@ func Weave(gc *gg.Context, pl1, pl2 []geom.Point, thread ThreadData, cont bool, 
 }
 
 func Cardioide(gc *gg.Context, pl []geom.Point, thread ThreadData, f int) {
-	gc.SetStrokeWidth(thread.width)
-	gc.SetStrokeColor(thread.color)
+	gc.SetLineWidth(thread.width)
+	gc.SetLineColor(thread.color)
 	for i := 1; i < len(pl); i++ {
 		p1 := pl[i]
 		j := (f * i) % (len(pl))

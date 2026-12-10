@@ -18,6 +18,7 @@ const (
 	Whites
 	Grays
     GoColors
+    BaseColors
 	NumColorGroups
 )
 
@@ -45,6 +46,8 @@ func (g ColorGroup) String() string {
 		return "Grays"
     case GoColors:
         return "GoColors"
+    case BaseColors:
+        return "BaseColors"
 	default:
 		return "(unknown group)"
 	}
@@ -74,6 +77,8 @@ func (g *ColorGroup) Set(str string) error {
 		*g = Grays
     case "GoColors":
         *g = GoColors
+    case "BaseColors":
+        *g = BaseColors
 	default:
 		return errors.New("unknown color group: " + str)
 	}
@@ -256,5 +261,13 @@ var Groups = map[ColorGroup][]string{
         "GoLightGray",
         "GoDimGray",
         "GoBlack",
+    },
+    BaseColors: {
+        "Red",
+        "Yellow",
+        "Green",
+        "Cyan",
+        "Blue",
+        "Magenta",
     },
 }

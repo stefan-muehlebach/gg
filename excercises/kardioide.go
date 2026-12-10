@@ -40,8 +40,8 @@ func CircularPointList(midPoint geom.Point, radius, startAngle, endAngle float64
 }
 
 func Cardioide(gc *gg.Context, pl []geom.Point, f int) {
-	gc.SetStrokeWidth(LineWidth)
-	gc.SetStrokeColor(LineColor)
+	gc.SetLineWidth(LineWidth)
+	gc.SetLineColor(LineColor)
 	for i, p1 := range pl[1:] {
 		// for i := 1; i < len(pl); i++ {
 		// p1 := pl[i]

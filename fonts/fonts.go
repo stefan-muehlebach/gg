@@ -56,7 +56,7 @@ func NewFace(textFont *Font, size float64) (font.Face, error) {
 	face, err := opentype.NewFace(&(textFont.Font),
 		&opentype.FaceOptions{
 			Size:    size,
-			DPI:     100,
+			DPI:     96,
 			Hinting: font.HintingFull,
 		})
 	if err != nil {
